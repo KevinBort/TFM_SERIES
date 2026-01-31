@@ -1,0 +1,8 @@
+yfinance
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+arch
+tensorflow  # Para LSTM y Transformer
