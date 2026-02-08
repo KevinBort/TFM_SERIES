@@ -3,6 +3,7 @@ import pandas as pd
 import os
 
 def download_data(tickers, start_date, end_date, output_path="data/raw"):
+    # Uso de os.makedirs para compatibilidad de rutas
     if not os.path.exists(output_path):
         os.makedirs(output_path)
         
@@ -15,8 +16,8 @@ def download_data(tickers, start_date, end_date, output_path="data/raw"):
             continue
             
         df.index = pd.to_datetime(df.index).tz_localize(None)
-        
-        # Guardar sin el caracter especial ^ para evitar problemas de ruta
+        # Limpieza del simbolo para el nombre del archivo
         safe_name = ticker.replace("^", "")
-        df.to_csv(os.path.join(output_path, f"{safe_name}.csv"))
-        print(f"Archivo guardado: {safe_name}.csv")
+        file_save_path = os.path.join(output_path, f"{safe_name}.csv")
+        df.to_csv(file_save_path)
+        print(f"Archivo guardado en: {file_save_path}")
